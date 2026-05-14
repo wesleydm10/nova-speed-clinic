@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOVA Youth Speed Clinic — McCormick Performance Group</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #000000;
+      --black-soft: #0d0d0d;
+      --black-card: #111111;
+      --black-card2: #181818;
+      --white: #ffffff;
+      --white-dim: rgba(255,255,255,0.7);
+      --white-faint: rgba(255,255,255,0.08);
+      --neon: #39ff14;
+      --neon-dim: rgba(57,255,20,0.12);
+      --neon-glow: rgba(57,255,20,0.35);
+      --border: rgba(57,255,20,0.22);
+      --border-white: rgba(255,255,255,0.08);
+      --gray: #888888;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── MPG TOP BAR ── */
+    .mpg-bar {
+      background: var(--black-soft);
+      border-bottom: 1px solid var(--border-white);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .mpg-logo {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 15px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+    .mpg-logo span {
+      color: var(--neon);
+      text-shadow: 0 0 10px var(--neon-glow);
+    }
+    .mpg-dot {
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: var(--neon);
+      box-shadow: 0 0 6px var(--neon);
+    }
+    .mpg-presents {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gray);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      padding: 72px 24px 60px;
+      text-align: center;
+      overflow: hidden;
+      background: var(--black);
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 55% at 50% 0%, rgba(57,255,20,0.1) 0%, transparent 65%),
+        repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(57,255,20,0.03) 59px, rgba(57,255,20,0.03) 60px),
+        repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(57,255,20,0.02) 59px, rgba(57,255,20,0.02) 60px);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--neon), transparent);
+      box-shadow: 0 0 12px var(--neon-glow);
+    }
+
+    .free-badge {
+      display: inline-block;
+      background: transparent;
+      color: var(--neon);
+      border: 1px solid var(--neon);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 5px 18px;
+      border-radius: 2px;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 1;
+      text-shadow: 0 0 8px var(--neon-glow);
+      box-shadow: 0 0 12px rgba(57,255,20,0.15), inset 0 0 12px rgba(57,255,20,0.05);
+      animation: fadeDown 0.5s ease both;
+    }
+
+    .hero h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(56px, 11vw, 100px);
+      line-height: 0.9;
+      letter-spacing: -1px;
+      text-transform: uppercase;
+      color: var(--white);
+      position: relative;
+      z-index: 1;
+      animation: fadeDown 0.6s ease 0.1s both;
+    }
+    .hero h1 span {
+      color: var(--neon);
+      display: block;
+      font-style: italic;
+      text-shadow: 0 0 30px rgba(57,255,20,0.4), 0 0 60px rgba(57,255,20,0.15);
+    }
+
+    .hero-mpg {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: clamp(13px, 2.5vw, 18px);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-top: 16px;
+      position: relative;
+      z-index: 1;
+      animation: fadeDown 0.6s ease 0.2s both;
+    }
+    .hero-mpg strong {
+      color: var(--white);
+      font-weight: 800;
+    }
+
+    /* ── DETAILS STRIP ── */
+    .details-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--black-soft);
+      animation: fadeUp 0.6s ease 0.3s both;
+    }
+    .detail-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 22px 32px;
+      border-right: 1px solid var(--border-white);
+      flex: 1;
+      min-width: 220px;
+    }
+    .detail-item:last-child { border-right: none; }
+    .detail-icon { font-size: 22px; flex-shrink: 0; }
+    .detail-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--neon);
+      display: block;
+      margin-bottom: 4px;
+      text-shadow: 0 0 8px var(--neon-glow);
+    }
+    .detail-value {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--white);
+      line-height: 1.4;
+    }
+
+    /* ── PERKS BAR ── */
+    .perks-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      padding: 22px 24px;
+      background: var(--black);
+      border-bottom: 1px solid var(--border-white);
+      animation: fadeUp 0.6s ease 0.35s both;
+    }
+    .perk {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--neon-dim);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 7px 18px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--neon);
+    }
+
+    /* ── FORM SECTION ── */
+    .form-section {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 52px 24px 88px;
+      animation: fadeUp 0.6s ease 0.4s both;
+    }
+
+    .section-heading {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--neon);
+      margin-bottom: 8px;
+      text-shadow: 0 0 8px var(--neon-glow);
+    }
+    .section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 36px;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+      line-height: 1;
+      color: var(--white);
+    }
+
+    /* ── MAIN CTA CARD ── */
+    .cta-card {
+      background: var(--black-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 48px 36px;
+      text-align: center;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--neon), transparent);
+      box-shadow: 0 0 16px var(--neon-glow);
+    }
+
+    .cta-icon { font-size: 52px; margin-bottom: 16px; }
+
+    .cta-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 26px;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+
+    .cta-desc {
+      color: var(--gray);
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 32px;
+      max-width: 440px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .cta-desc strong { color: var(--neon); }
+
+    .register-btn {
+      display: inline-block;
+      background: var(--neon);
+      color: var(--black);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 20px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      border: none;
+      border-radius: 4px;
+      padding: 18px 52px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+      box-shadow: 0 0 24px rgba(57,255,20,0.4), 0 0 48px rgba(57,255,20,0.15);
+    }
+    .register-btn:hover {
+      background: #fff;
+      box-shadow: 0 0 32px rgba(57,255,20,0.5), 0 0 64px rgba(57,255,20,0.2);
+      transform: translateY(-2px);
+    }
+    .register-btn:active { transform: translateY(0); }
+
+    .fine-print {
+      font-size: 12px;
+      color: var(--gray);
+      margin-top: 18px;
+      line-height: 1.7;
+    }
+
+    /* ── INFO TILES ── */
+    .info-tiles {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    @media (max-width: 540px) { .info-tiles { grid-template-columns: 1fr; } }
+
+    .tile {
+      background: var(--black-card2);
+      border: 1px solid var(--border-white);
+      border-radius: 8px;
+      padding: 22px 18px;
+      text-align: center;
+      transition: border-color 0.2s;
+    }
+    .tile:hover { border-color: var(--border); }
+    .tile-icon { font-size: 26px; margin-bottom: 10px; }
+    .tile-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--neon);
+      margin-bottom: 6px;
+    }
+    .tile-desc { font-size: 12px; color: var(--gray); line-height: 1.6; }
+
+    /* ── FOOTER ── */
+    .footer {
+      border-top: 1px solid var(--border-white);
+      padding: 28px 24px;
+      text-align: center;
+      background: var(--black-soft);
+    }
+    .footer-mpg {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .footer-mpg span { color: var(--neon); text-shadow: 0 0 8px var(--neon-glow); }
+    .footer-sub {
+      font-size: 12px;
+      color: var(--gray);
+      line-height: 1.8;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MPG TOP BAR -->
+  <div class="mpg-bar">
+    <div class="mpg-logo"><span>MPG</span> · McCormick Performance Group</div>
+    <div class="mpg-dot"></div>
+    <div class="mpg-presents">Presents</div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="free-badge">⚡ 100% Free Event</div>
+    <h1>NOVA Youth<span>Speed Clinic</span></h1>
+    <p class="hero-mpg">Hosted by <strong>McCormick Performance Group</strong> · Northern Virginia · Summer 2026</p>
+  </div>
+
+  <!-- DETAILS STRIP -->
+  <div class="details-strip">
+    <div class="detail-item">
+      <div class="detail-icon">📅</div>
+      <div>
+        <span class="detail-label">Date</span>
+        <span class="detail-value">Saturday, June 13, 2026</span>
+      </div>
+    </div>
+    <div class="detail-item">
+      <div class="detail-icon">⏰</div>
+      <div>
+        <span class="detail-label">Schedule</span>
+        <span class="detail-value">Check-In 10:00 AM · Clinic 11:00 AM – 1:00 PM</span>
+      </div>
+    </div>
+    <div class="detail-item">
+      <div class="detail-icon">📍</div>
+      <div>
+        <span class="detail-label">Location</span>
+        <span class="detail-value">Long Bridge Park — Field 1<br>475 Long Bridge Dr, Arlington, VA 22202</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERKS BAR -->
+  <div class="perks-bar">
+    <div class="perk">🏃 Speed Training</div>
+    <div class="perk">🍎 Snacks Provided</div>
+    <div class="perk">💪 Post-Clinic Recovery</div>
+    <div class="perk">🆓 Completely Free</div>
+    <div class="perk">⚡ MPG Coaching</div>
+  </div>
+
+  <!-- REGISTRATION SECTION -->
+  <div class="form-section">
+    <p class="section-heading">Secure Your Spot</p>
+    <h2 class="section-title">Register Your Athlete</h2>
+
+    <div class="cta-card">
+      <div class="cta-icon">🏃⚡</div>
+      <div class="cta-title">Ready to Register?</div>
+      <p class="cta-desc">
+        Click below to complete your registration via Google Forms. Takes about 2 minutes —
+        spots are <strong>limited to 50 athletes</strong>, first come, first served.
+      </p>
+      <a href="https://forms.gle/6AqAC9QvbcpLRgfF7" target="_blank" class="register-btn">
+        Register Now — It's Free! →
+      </a>
+      <p class="fine-print">
+        You'll be taken to a secure Google Form to complete registration.<br>
+        By registering, you confirm your child is medically cleared to participate in athletic activity.
+      </p>
+    </div>
+
+    <div class="info-tiles">
+      <div class="tile">
+        <div class="tile-icon">📋</div>
+        <div class="tile-title">What You'll Need</div>
+        <div class="tile-desc">Child's age & t-shirt size, your contact info, and an emergency contact</div>
+      </div>
+      <div class="tile">
+        <div class="tile-icon">⏱️</div>
+        <div class="tile-title">Takes 2 Minutes</div>
+        <div class="tile-desc">Quick and easy — you'll get a confirmation email right after submitting</div>
+      </div>
+      <div class="tile">
+        <div class="tile-icon">🔒</div>
+        <div class="tile-title">Secure & Private</div>
+        <div class="tile-desc">Powered by Google Forms — your information is safe and protected</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-mpg"><span>MPG</span> · McCormick Performance Group</div>
+    <div class="footer-sub">
+      NOVA Youth Speed Clinic · Saturday, June 13, 2026<br>
+      Long Bridge Park — Field 1 · 475 Long Bridge Dr, Arlington, VA 22202<br>
+      Free &amp; Open to Youth Athletes · Presented by McCormick Performance Group
+    </div>
+  </div>
+
+  <script>
+    // Registration handled via Google Forms: https://forms.gle/6AqAC9QvbcpLRgfF7
+  </script>
+</body>
